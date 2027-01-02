@@ -96,8 +96,6 @@ internal sealed interface HomeAction {
         val packageName: String,
     ) : HomeAction
 
-    data object OpenBrowser : HomeAction
-
     data object OpenCalendar : HomeAction
 
     data object OpenWeather : HomeAction

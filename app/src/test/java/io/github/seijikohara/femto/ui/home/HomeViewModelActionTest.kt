@@ -18,6 +18,7 @@ import io.github.seijikohara.femto.testfixtures.homeViewModel
 import io.github.seijikohara.femto.testfixtures.stubViewModel
 import io.github.seijikohara.femto.ui.home.components.AppsBarShortcut
 import io.github.seijikohara.femto.ui.home.components.DockConfig
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -74,11 +75,6 @@ internal class HomeViewModelActionTest(
                     "onAction Shortcut Phone emits LaunchDialer, not a contacts category",
                     action = HomeAction.Shortcut(AppsBarShortcut.Phone),
                     expected = HomeEvent.LaunchDialer,
-                ),
-                ActionEvent(
-                    "onAction OpenBrowser emits LaunchAppCategory APP_BROWSER",
-                    action = HomeAction.OpenBrowser,
-                    expected = HomeEvent.LaunchAppCategory(Intent.CATEGORY_APP_BROWSER),
                 ),
                 ActionEvent(
                     "onAction OpenCalendar emits LaunchAppCategory APP_CALENDAR",
@@ -209,6 +205,33 @@ internal class HomeViewModelVolumeTest {
         val steps = mutableListOf<VolumeStep>()
         homeViewModel(stepVolume = { steps += it }).onAction(HomeAction.StepVolume(VolumeStep.UP))
         assertEquals(listOf(VolumeStep.UP), steps)
+    }
+}
+
+/** Save spot waits for the GPS, so a second tap meanwhile would save the same spot twice. */
+@RunWith(RobolectricTestRunner::class)
+internal class HomeViewModelSaveSpotTest {
+    @get:Rule
+    val mainRule = MainDispatcherRule(UnconfinedTestDispatcher())
+
+    @Test
+    fun `onAction SaveSpot ignores a second tap until the first capture ends`() {
+        val fix = CompletableDeferred<Unit>()
+        var captures = 0
+        val viewModel =
+            homeViewModel(
+                captureSpot = {
+                    captures++
+                    fix.await()
+                },
+            )
+
+        repeat(2) { viewModel.onAction(HomeAction.SaveSpot) }
+        assertEquals(1, captures)
+
+        fix.complete(Unit)
+        viewModel.onAction(HomeAction.SaveSpot)
+        assertEquals(2, captures)
     }
 }
 

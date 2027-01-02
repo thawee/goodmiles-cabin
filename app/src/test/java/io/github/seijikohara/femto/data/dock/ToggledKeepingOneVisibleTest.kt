@@ -28,7 +28,7 @@ class ToggledKeepingOneVisibleTest {
                 DockNavId.VOLUME,
                 DockNavId.NAVIGATION,
                 DockNavId.CAMP,
-                DockNavId.BROWSER,
+                DockNavId.SAVE_SPOT,
                 DockNavId.ASSISTANT,
             )
 

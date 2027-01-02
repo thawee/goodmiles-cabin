@@ -495,10 +495,6 @@ internal class HomeViewModel(
                 lastPlayedResume.start(action.packageName, uiState.value.musicState)
             }
 
-            HomeAction.OpenBrowser -> {
-                mutableEvents.tryEmit(HomeEvent.LaunchAppCategory(Intent.CATEGORY_APP_BROWSER))
-            }
-
             HomeAction.OpenCalendar -> {
                 mutableEvents.tryEmit(HomeEvent.LaunchAppCategory(Intent.CATEGORY_APP_CALENDAR))
             }

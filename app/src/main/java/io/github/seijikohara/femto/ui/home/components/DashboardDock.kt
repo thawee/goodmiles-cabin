@@ -59,7 +59,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.core.graphics.drawable.toBitmap
 import com.composables.icons.lucide.Bluetooth
-import com.composables.icons.lucide.Globe
 import com.composables.icons.lucide.LayoutGrid
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MapPin
@@ -240,7 +239,6 @@ internal fun navSpecFor(id: DockNavId): NavSpec =
         DockNavId.NAVIGATION -> NavSpec(Lucide.Navigation, R.string.nav_navigation, HomeAction.OpenDestinations)
         DockNavId.SAVE_SPOT -> NavSpec(Lucide.MapPin, R.string.cabin_save_spot, HomeAction.SaveSpot)
         DockNavId.CAMP -> NavSpec(Lucide.Tent, R.string.nav_camp, HomeAction.OpenCamp)
-        DockNavId.BROWSER -> NavSpec(Lucide.Globe, R.string.nav_browser, HomeAction.OpenBrowser)
         DockNavId.ASSISTANT -> NavSpec(Lucide.Mic, R.string.nav_assistant, HomeAction.OpenAssistant)
         DockNavId.SETTINGS -> NavSpec(Lucide.Settings, R.string.nav_settings, HomeAction.OpenSettings)
     }
@@ -263,7 +261,7 @@ internal class DockEditState {
  * overlays to clear it).
  *
  *  - Equal-weight nav buttons — [DockConfig.visibleNav] (today's factory order:
- *    Phone / Apps / Music / Volume / Navigation / Camp / Browser / Assistant / Settings,
+ *    Phone / Apps / Music / Volume / Navigation / Camp / Save spot / Assistant / Settings,
  *    nothing hidden).
  *  - A 1 dp divider separates the actionable nav from a read-only status
  *    cluster — [DockConfig.visibleStatus] (today's factory order: cellular,

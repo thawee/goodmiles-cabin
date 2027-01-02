@@ -19,12 +19,12 @@ import kotlin.enums.enumEntries
 /**
  * Stable identity for each dock nav destination, independent of its rendered
  * position. The declaration order is the factory default order (today's
- * Phone / Apps / Music / Volume / Navigation / Camp / Browser / Assistant / Settings
+ * Phone / Apps / Music / Volume / Navigation / Camp / Save spot / Assistant / Settings
  * dock) —
  * [DashboardDock][io.github.seijikohara.femto.ui.home.components.DashboardDock]
  * maps each id to its icon / label / action.
  */
-internal enum class DockNavId { PHONE, APPS, MUSIC, VOLUME, NAVIGATION, CAMP, SAVE_SPOT, BROWSER, ASSISTANT, SETTINGS }
+internal enum class DockNavId { PHONE, APPS, MUSIC, VOLUME, NAVIGATION, CAMP, SAVE_SPOT, ASSISTANT, SETTINGS }
 
 /**
  * Stable identity for each dock status-cluster indicator, independent of its

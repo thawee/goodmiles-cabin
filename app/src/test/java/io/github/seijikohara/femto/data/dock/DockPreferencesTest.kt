@@ -217,17 +217,17 @@ class MergeVisibleOrderTest {
     @Test
     fun `hidden ids keep their stored places while the visible ids take the new order`() =
         assertEquals(
-            listOf(DockNavId.BROWSER, DockNavId.APPS, DockNavId.MUSIC, DockNavId.NAVIGATION, DockNavId.PHONE),
+            listOf(DockNavId.SAVE_SPOT, DockNavId.APPS, DockNavId.MUSIC, DockNavId.NAVIGATION, DockNavId.PHONE),
             mergeVisibleOrder(
                 fullOrder = listOf(
                     DockNavId.PHONE,
                     DockNavId.APPS,
                     DockNavId.MUSIC,
                     DockNavId.NAVIGATION,
-                    DockNavId.BROWSER,
+                    DockNavId.SAVE_SPOT,
                 ),
                 hidden = setOf(DockNavId.APPS, DockNavId.NAVIGATION),
-                reorderedVisible = listOf(DockNavId.BROWSER, DockNavId.MUSIC, DockNavId.PHONE),
+                reorderedVisible = listOf(DockNavId.SAVE_SPOT, DockNavId.MUSIC, DockNavId.PHONE),
             ),
         )
 
@@ -270,7 +270,7 @@ class ResolveDockOrderTest {
                 DockNavId.VOLUME,
                 DockNavId.NAVIGATION,
                 DockNavId.CAMP,
-                DockNavId.BROWSER,
+                DockNavId.SAVE_SPOT,
                 DockNavId.ASSISTANT,
             ),
             resolveDockOrder<DockNavId>("SETTINGS\nPHONE"),

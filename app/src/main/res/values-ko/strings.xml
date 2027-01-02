@@ -164,7 +164,6 @@
     <string name="nav_apps">앱</string>
     <string name="nav_music">음악</string>
     <string name="nav_navigation">내비게이션</string>
-    <string name="nav_browser">브라우저</string>
     <string name="nav_assistant">어시스턴트</string>
     <string name="nav_settings">설정</string>
     <string name="destination_title">목적지</string>

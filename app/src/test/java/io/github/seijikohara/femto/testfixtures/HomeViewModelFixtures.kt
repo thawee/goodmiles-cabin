@@ -123,8 +123,10 @@ internal fun homeViewModel(
     volumeFlow: Flow<MediaVolume> = flowOf(MediaVolume(percent = 40, muted = false)),
     stepVolume: (VolumeStep) -> Unit = {},
     resolveGoodmiles: () -> ComponentName? = { null },
+    captureSpot: suspend () -> Unit = {},
 ): HomeViewModel =
     HomeViewModel(
+        captureSpot = captureSpot,
         resolveGoodmiles = resolveGoodmiles,
         volumePort = VolumePort(volume = volumeFlow, step = stepVolume),
         locationFlow = locationFlow,
