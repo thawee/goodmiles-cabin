@@ -20,6 +20,7 @@ import io.github.seijikohara.femto.data.calendar.CalendarRepository
 import io.github.seijikohara.femto.data.calendar.CalendarSnapshot
 import io.github.seijikohara.femto.data.camp.CAMP_MAP_DAILY
 import io.github.seijikohara.femto.data.camp.CampMaps
+import io.github.seijikohara.femto.data.camp.captureCurrentCabinSpot
 import io.github.seijikohara.femto.data.clock.ClockRepository
 import io.github.seijikohara.femto.data.common.HttpClients
 import io.github.seijikohara.femto.data.common.WhileUiSubscribed
@@ -152,6 +153,7 @@ internal class HomeViewModel(
     private val resolveGoodmiles: () -> ComponentName? = { null },
     // Told each time the network comes to have internet, for what the launcher keeps up to date by itself.
     private val whenOnline: () -> Unit = {},
+    private val captureSpot: suspend () -> Unit = {},
 ) : ViewModel() {
     // The music card's resume of the track that played last (in coreSignals below, and the card's tap).
     private val lastPlayedResume = LastPlayedResume(musicPort.resumeLastPlayed, viewModelScope)
@@ -380,6 +382,8 @@ internal class HomeViewModel(
         }
     }
 
+    private var capturingSpot = false
+
     fun onAction(action: HomeAction) {
         when (action) {
             HomeAction.OpenAppDrawer -> {
@@ -404,6 +408,19 @@ internal class HomeViewModel(
                 // Opens the destination panel at the dashboard overlay layer
                 // (DashboardScaffold intercepts it, like OpenAppDrawer); a no-op
                 // if it ever reaches the ViewModel.
+            }
+
+            HomeAction.SaveSpot -> {
+                if (!capturingSpot) {
+                    capturingSpot = true
+                    viewModelScope.launch {
+                        try {
+                            captureSpot()
+                        } finally {
+                            capturingSpot = false
+                        }
+                    }
+                }
             }
 
             HomeAction.OpenCamp -> {
@@ -672,6 +689,11 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
             val navigationPreferences = NavigationPreferences(application)
             val navigationSettings = navigationPreferences.settings
             HomeViewModel(
+                captureSpot = {
+                    Toast.makeText(application, R.string.cabin_spot_getting_gps, Toast.LENGTH_SHORT).show()
+                    val result = captureCurrentCabinSpot(application)
+                    Toast.makeText(application, result, Toast.LENGTH_LONG).show()
+                },
                 locationFlow = locationFlow,
                 addressFlow = geocoder.addressFlow(),
                 weatherFlow = weather.snapshotFlow(),

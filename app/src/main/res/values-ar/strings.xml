@@ -1038,4 +1038,11 @@
     <string name="cabin_renderer_save">حفظ</string>
     <string name="cabin_mode_drive">القيادة</string>
     <string name="cabin_mode_sleep">النوم</string>
+    <string name="cabin_save_spot">حفظ المكان</string>
+    <string name="cabin_spot_default_name">مكان محفوظ</string>
+    <string name="cabin_spot_getting_gps">جارٍ الحصول على موقع GPS حديث…</string>
+    <string name="cabin_spot_saved">تم حفظ المكان بشكل خاص. سيستلمه Roam عند الاتصال.</string>
+    <string name="cabin_spot_no_gps">لا يوجد موقع GPS حديث ودقيق. حاول مجددًا في الخارج.</string>
+    <string name="cabin_spot_save_failed">تعذر حفظ المكان. اتصل بـ Roam أو تحقق من مساحة التخزين.</string>
+    <string name="cabin_roam_favourites">المفضلة من Roam</string>
 </resources>

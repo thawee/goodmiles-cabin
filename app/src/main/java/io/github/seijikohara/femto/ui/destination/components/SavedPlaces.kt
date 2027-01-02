@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.camp.RoamFavourite
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlace
@@ -49,6 +50,7 @@ internal fun SavedPlaces(
     onRoute: (PlaceTarget) -> Unit,
     onAction: (DestinationAction) -> Unit,
     modifier: Modifier = Modifier,
+    roamFavourites: List<RoamFavourite> = emptyList(),
 ) = Column(
     modifier = modifier,
     verticalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap),
@@ -77,7 +79,7 @@ internal fun SavedPlaces(
             PlaceCategoryChoices(selected = selected, available = available, onSelect = { category = it })
         }
         val filtered = places.filter { selected == null || it.category == selected }
-        if (filtered.isEmpty()) {
+        if (filtered.isEmpty() && roamFavourites.isEmpty()) {
             // Not beside an Undo: the last place is not gone yet.
             if (deleting == null) {
                 Text(
@@ -90,6 +92,29 @@ internal fun SavedPlaces(
             val listState = rememberLazyListState()
             PageButtonsFrame(scroll = listState, modifier = Modifier.fillMaxWidth().weight(1f)) {
                 LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+                    if (roamFavourites.isNotEmpty()) {
+                        item(key = "roam-heading") {
+                            Text(
+                                text = stringResource(R.string.cabin_roam_favourites),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        items(roamFavourites, key = { "roam-${it.id}" }) { favourite ->
+                            val target = PlaceTarget.Point(favourite.latitude, favourite.longitude)
+                            SavedPlaceDisplayRow(
+                                place = SavedPlace(id = 0, label = favourite.name, target = target),
+                                editable = false,
+                                navigable = handOffAvailable,
+                                routable = canRoute(target),
+                                onNavigate = { onNavigate(target, favourite.name) },
+                                onRoute = { onRoute(target) },
+                                onRenameStart = {},
+                                onDelete = {},
+                            )
+                        }
+                    }
+
                     items(filtered, key = { it.id }) { place ->
                         SavedPlaceDisplayRow(
                             place = place,

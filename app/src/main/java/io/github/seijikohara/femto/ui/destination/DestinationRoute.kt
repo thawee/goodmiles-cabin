@@ -6,6 +6,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -15,6 +16,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.rememberHazeState
+import io.github.seijikohara.femto.data.camp.CabinSpotStore
 import io.github.seijikohara.femto.data.common.hasRecordAudioPermission
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.ReceivedPlace
@@ -59,6 +61,8 @@ internal fun DestinationRoute(
     glassConfig: GlassConfig = GlassConfig(),
 ) {
     val context = LocalContext.current
+    val spotStore = remember(context) { CabinSpotStore.get(context) }
+    val cabinSpots by spotStore.state.collectAsStateWithLifecycle()
     val viewModel: DestinationViewModel = viewModel(factory = DestinationViewModelFactory)
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val permissionLauncher =
@@ -95,6 +99,7 @@ internal fun DestinationRoute(
     }
     DestinationPanel(
         uiState = uiState,
+        roamFavourites = cabinSpots.favourites,
         lastFix = lastFix,
         currentAddress = currentAddress,
         visible = visible,

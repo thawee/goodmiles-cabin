@@ -1008,4 +1008,11 @@
     <string name="cabin_renderer_save">保存</string>
     <string name="cabin_mode_drive">ドライブ</string>
     <string name="cabin_mode_sleep">スリープ</string>
+    <string name="cabin_save_spot">場所を保存</string>
+    <string name="cabin_spot_default_name">保存した場所</string>
+    <string name="cabin_spot_getting_gps">新しいGPS位置を取得中…</string>
+    <string name="cabin_spot_saved">場所を非公開で保存しました。接続時にRoamが取得します。</string>
+    <string name="cabin_spot_no_gps">新しく正確なGPS位置がありません。屋外で再試行してください。</string>
+    <string name="cabin_spot_save_failed">保存できませんでした。Roamに接続するか空き容量を確認してください。</string>
+    <string name="cabin_roam_favourites">Roamのお気に入り</string>
 </resources>

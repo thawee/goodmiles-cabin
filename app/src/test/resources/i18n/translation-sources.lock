@@ -35,6 +35,13 @@ string/cabin_renderer_network_hint 11e77d9a
 string/cabin_renderer_nickname a40acf9d
 string/cabin_renderer_save 1509f561
 string/cabin_renderer_volume 0e7e7d31
+string/cabin_roam_favourites 2136abaa
+string/cabin_save_spot a7e8a187
+string/cabin_spot_default_name 36e7eb0e
+string/cabin_spot_getting_gps aa96d4f4
+string/cabin_spot_no_gps dc3ddabd
+string/cabin_spot_save_failed d7bcc88e
+string/cabin_spot_saved c540d978
 string/calendar_all_day 34233e54
 string/calendar_expand 4fccfc9c
 string/calendar_no_events 2197f620

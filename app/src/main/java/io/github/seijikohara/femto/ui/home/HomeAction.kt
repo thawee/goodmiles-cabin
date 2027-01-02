@@ -33,6 +33,8 @@ internal sealed interface HomeAction {
     /** Open the camp panel, which shows only while the vehicle stands. */
     data object OpenCamp : HomeAction
 
+    data object SaveSpot : HomeAction
+
     /** Open a web page the user keeps as a link. */
     data class OpenUrl(
         val url: String,

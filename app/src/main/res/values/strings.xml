@@ -1293,4 +1293,11 @@
     <string name="cabin_renderer_save">Save</string>
     <string name="cabin_mode_drive">Drive</string>
     <string name="cabin_mode_sleep">Sleep</string>
+    <string name="cabin_save_spot">Save spot</string>
+    <string name="cabin_spot_default_name">Saved spot</string>
+    <string name="cabin_spot_getting_gps">Getting a fresh GPS fix…</string>
+    <string name="cabin_spot_saved">Spot saved privately. Roam will collect it when connected.</string>
+    <string name="cabin_spot_no_gps">No fresh, accurate GPS fix. Try again outdoors.</string>
+    <string name="cabin_spot_save_failed">Spot could not be saved. Connect Roam or check storage.</string>
+    <string name="cabin_roam_favourites">Favourites from Roam</string>
 </resources>

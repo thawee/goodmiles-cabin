@@ -4,6 +4,7 @@ import android.content.Context
 import android.location.Location
 import android.location.LocationManager
 import android.os.CancellationSignal
+import android.os.SystemClock
 import androidx.core.content.getSystemService
 import androidx.core.location.LocationManagerCompat
 import kotlinx.coroutines.flow.channelFlow
@@ -26,6 +27,7 @@ internal const val CURRENT_FIX_TIME_LIMIT_MS = 25_000L
 internal data class CurrentFix(
     val latitude: Double,
     val longitude: Double,
+    val accuracyM: Float? = null,
 )
 
 /**
@@ -50,15 +52,28 @@ internal fun interface CurrentFixSource {
 internal class PlatformCurrentFixSource(
     context: Context,
     private val timeLimitMs: Long = CURRENT_FIX_TIME_LIMIT_MS,
+    private val requireFreshGps: Boolean = false,
 ) : CurrentFixSource {
     private val locationManager: LocationManager = checkNotNull(context.applicationContext.getSystemService())
 
     override suspend fun currentFixOrNull(): CurrentFix? =
         withTimeoutOrNull(timeLimitMs) {
-            channelFlow { LocationProviders.forEach { provider -> launch { send(currentLocationOrNull(provider)) } } }
+            val providers = if (requireFreshGps) listOf(LocationManager.GPS_PROVIDER) else LocationProviders
+            channelFlow { providers.forEach { provider -> launch { send(currentLocationOrNull(provider)) } } }
                 .filterNotNull()
-                .firstOrNull { isUsableFix(it, lastAcceptedElapsedNanos = null) }
-        }?.let { CurrentFix(latitude = it.latitude, longitude = it.longitude) }
+                .firstOrNull {
+                    isUsableFix(it, lastAcceptedElapsedNanos = null) &&
+                        (!requireFreshGps || isFreshCaptureFix(it, SystemClock.elapsedRealtimeNanos()))
+                }
+        }?.let {
+            CurrentFix(
+                latitude = it.latitude,
+                longitude = it.longitude,
+                accuracyM = it.accuracy.takeIf { _ ->
+                    requireFreshGps && it.hasAccuracy()
+                },
+            )
+        }
 
     // One provider's answer; null from a provider that has none to give. The platform answers null for a provider
     // switched off and for one out of time, and throws for one a coarse-only grant withholds (GPS_PROVIDER) or the
@@ -88,3 +103,12 @@ internal class PlatformCurrentFixSource(
 
 // The answer only resumes a coroutine, which is safe from the platform's own callback thread.
 private val DirectExecutor = Executor { it.run() }
+
+internal fun isFreshCaptureFix(
+    fix: Location,
+    nowElapsedNanos: Long,
+): Boolean =
+    fix.provider == LocationManager.GPS_PROVIDER &&
+        fix.elapsedRealtimeNanos > 0 && canAnchorRecency(fix, nowElapsedNanos) && fix.isFresh(nowElapsedNanos) &&
+        (fix.latitude != 0.0 || fix.longitude != 0.0) &&
+        fix.hasAccuracy() && fix.accuracy > 0f && fix.accuracy <= 100f

@@ -1008,4 +1008,11 @@
     <string name="cabin_renderer_save">บันทึก</string>
     <string name="cabin_mode_drive">ขับรถ</string>
     <string name="cabin_mode_sleep">พักผ่อน</string>
+    <string name="cabin_save_spot">บันทึกสถานที่</string>
+    <string name="cabin_spot_default_name">สถานที่ที่บันทึก</string>
+    <string name="cabin_spot_getting_gps">กำลังรับตำแหน่ง GPS ล่าสุด…</string>
+    <string name="cabin_spot_saved">บันทึกสถานที่แบบส่วนตัวแล้ว Roam จะรับเมื่อเชื่อมต่อ</string>
+    <string name="cabin_spot_no_gps">ไม่มีตำแหน่ง GPS ล่าสุดที่แม่นยำ ลองอีกครั้งกลางแจ้ง</string>
+    <string name="cabin_spot_save_failed">บันทึกสถานที่ไม่ได้ เชื่อมต่อ Roam หรือตรวจสอบพื้นที่เก็บข้อมูล</string>
+    <string name="cabin_roam_favourites">สถานที่โปรดจาก Roam</string>
 </resources>

@@ -1020,4 +1020,11 @@
     <string name="cabin_renderer_save">Guardar</string>
     <string name="cabin_mode_drive">Conducir</string>
     <string name="cabin_mode_sleep">Dormir</string>
+    <string name="cabin_save_spot">Guardar lugar</string>
+    <string name="cabin_spot_default_name">Lugar guardado</string>
+    <string name="cabin_spot_getting_gps">Obteniendo una posición GPS reciente…</string>
+    <string name="cabin_spot_saved">Lugar guardado de forma privada. Roam lo recogerá al conectarse.</string>
+    <string name="cabin_spot_no_gps">No hay una posición GPS reciente y precisa. Inténtalo al aire libre.</string>
+    <string name="cabin_spot_save_failed">No se pudo guardar. Conecta Roam o comprueba el almacenamiento.</string>
+    <string name="cabin_roam_favourites">Favoritos de Roam</string>
 </resources>

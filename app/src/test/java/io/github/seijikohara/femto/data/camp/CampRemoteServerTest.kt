@@ -4,6 +4,8 @@ import io.github.seijikohara.femto.data.common.LenientJson
 import io.github.seijikohara.femto.data.copilot.RemoteTripStopUpdate
 import io.github.seijikohara.femto.data.copilot.TripPlan
 import io.github.seijikohara.femto.data.copilot.TripStop
+import io.github.seijikohara.femto.testfixtures.CABIN_SPOT_ID
+import io.github.seijikohara.femto.testfixtures.cabinSpot
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -17,6 +19,8 @@ import kotlin.test.assertTrue
 class CampRemoteServerTest {
     @Test
     fun `serves web page, status json, backup, checklist toggle, link, spot, and gpx upload`() {
+        val pending = mutableListOf(cabinSpot())
+        var favourites = emptyList<RoamFavourite>()
         val toggled = mutableListOf<String>()
         val links = mutableListOf<Pair<String, String>>()
         val imported = mutableListOf<CampMapPlace>()
@@ -38,6 +42,16 @@ class CampRemoteServerTest {
                         spotsCount = 4,
                         mode = "SLEEP",
                     )
+
+                override fun cabinSpots(): List<CabinSpot> = pending.toList()
+
+                override fun acknowledgeCabinSpots(request: CabinSpotsAck) {
+                    pending.removeAll { it.id in request.ids }
+                }
+
+                override fun replaceRoamFavourites(request: RoamFavouritesRequest) {
+                    favourites = request.places
+                }
 
                 override fun backupBytes() =
                     encodeCampBackup(CampBackup(links = listOf(CampLink(1, "Camp", "https://example.com"))))
@@ -89,6 +103,24 @@ class CampRemoteServerTest {
         CampRemoteServer(InetAddress.getLoopbackAddress(), bridge).use { server ->
             val badToken = get("http://127.0.0.1:${server.port}/wrongtoken/api/status")
             assertEquals(404, badToken.first)
+
+            assertEquals(404, get("http://127.0.0.1:${server.port}/wrongtoken/api/spots").first)
+            val captures = get("${server.url}api/spots")
+            assertEquals(200, captures.first)
+            assertTrue(captures.second.contains("\"version\":1"))
+            assertEquals(listOf(cabinSpot()), LenientJson.decodeFromString<CabinSpotsReply>(captures.second).spots)
+            assertEquals(1, pending.size)
+            val sync = post(
+                "${server.url}api/favourites",
+                """{"version":1,"places":[{"id":"river","name":"River","latitude":18.8,"longitude":99.0}]}""",
+            )
+            assertEquals(200, sync.first)
+            assertTrue(LenientJson.decodeFromString<RemoteActionReply>(sync.second).ok)
+            assertEquals("river", favourites.single().id)
+            val ack = post("${server.url}api/spots/ack", """{"ids":["$CABIN_SPOT_ID"]}""")
+            assertEquals(200, ack.first)
+            assertTrue(LenientJson.decodeFromString<RemoteActionReply>(ack.second).ok)
+            assertTrue(pending.isEmpty())
 
             val html = get(server.url)
             assertEquals(200, html.first)

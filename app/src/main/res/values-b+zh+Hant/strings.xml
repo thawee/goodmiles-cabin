@@ -1008,4 +1008,11 @@
     <string name="cabin_renderer_save">儲存</string>
     <string name="cabin_mode_drive">駕駛</string>
     <string name="cabin_mode_sleep">睡眠</string>
+    <string name="cabin_save_spot">儲存地點</string>
+    <string name="cabin_spot_default_name">已儲存的地點</string>
+    <string name="cabin_spot_getting_gps">正在取得最新 GPS 位置…</string>
+    <string name="cabin_spot_saved">地點已私密儲存。Roam 連線時會接收。</string>
+    <string name="cabin_spot_no_gps">沒有最新且準確的 GPS 位置。請在戶外重試。</string>
+    <string name="cabin_spot_save_failed">無法儲存地點。請連線 Roam 或檢查儲存空間。</string>
+    <string name="cabin_roam_favourites">Roam 收藏地點</string>
 </resources>

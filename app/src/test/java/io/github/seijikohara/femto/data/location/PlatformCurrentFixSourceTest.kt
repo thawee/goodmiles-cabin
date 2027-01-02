@@ -3,7 +3,9 @@
 package io.github.seijikohara.femto.data.location
 
 import android.app.Application
+import android.location.Location
 import android.location.LocationManager
+import android.os.SystemClock
 import androidx.core.content.getSystemService
 import androidx.test.core.app.ApplicationProvider
 import io.github.seijikohara.femto.testfixtures.fakeLocation
@@ -27,6 +29,23 @@ class PlatformCurrentFixSourceTest {
     private val application: Application = ApplicationProvider.getApplicationContext()
     private val locationManager: LocationManager = checkNotNull(application.getSystemService())
     private val source = PlatformCurrentFixSource(application, timeLimitMs = TIME_LIMIT_MS)
+
+    @Test
+    fun `capture requests only GPS and preserves accuracy from a fresh fix`() =
+        runTest {
+            val strict = PlatformCurrentFixSource(application, timeLimitMs = TIME_LIMIT_MS, requireFreshGps = true)
+            val request = async { strict.currentFixOrNull() }
+            runCurrent()
+            assertEquals(0, shadowOf(locationManager).getLocationRequests(LocationManager.NETWORK_PROVIDER).size)
+            val fix = Location(LocationManager.GPS_PROVIDER).apply {
+                latitude = 18.8
+                longitude = 99.0
+                elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()
+                accuracy = 12f
+            }
+            shadowOf(locationManager).simulateLocation(LocationManager.GPS_PROVIDER, fix)
+            assertEquals(CurrentFix(18.8, 99.0, accuracyM = 12f), request.await())
+        }
 
     // The shadow starts with the network provider switched off, and a provider switched off answers at once.
     @Before

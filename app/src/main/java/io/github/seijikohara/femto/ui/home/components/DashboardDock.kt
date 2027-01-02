@@ -62,6 +62,7 @@ import com.composables.icons.lucide.Bluetooth
 import com.composables.icons.lucide.Globe
 import com.composables.icons.lucide.LayoutGrid
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.MapPin
 import com.composables.icons.lucide.Mic
 import com.composables.icons.lucide.Music
 import com.composables.icons.lucide.Navigation
@@ -237,6 +238,7 @@ internal fun navSpecFor(id: DockNavId): NavSpec =
         DockNavId.MUSIC -> NavSpec(Lucide.Music, R.string.nav_music, HomeAction.Shortcut(AppsBarShortcut.Music))
         DockNavId.VOLUME -> NavSpec(MirroredIcons.SoundOn, R.string.nav_volume, action = null)
         DockNavId.NAVIGATION -> NavSpec(Lucide.Navigation, R.string.nav_navigation, HomeAction.OpenDestinations)
+        DockNavId.SAVE_SPOT -> NavSpec(Lucide.MapPin, R.string.cabin_save_spot, HomeAction.SaveSpot)
         DockNavId.CAMP -> NavSpec(Lucide.Tent, R.string.nav_camp, HomeAction.OpenCamp)
         DockNavId.BROWSER -> NavSpec(Lucide.Globe, R.string.nav_browser, HomeAction.OpenBrowser)
         DockNavId.ASSISTANT -> NavSpec(Lucide.Mic, R.string.nav_assistant, HomeAction.OpenAssistant)

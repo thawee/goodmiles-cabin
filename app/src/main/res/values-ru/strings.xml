@@ -1047,4 +1047,11 @@
     <string name="cabin_renderer_save">Сохранить</string>
     <string name="cabin_mode_drive">Поездка</string>
     <string name="cabin_mode_sleep">Сон</string>
+    <string name="cabin_save_spot">Сохранить место</string>
+    <string name="cabin_spot_default_name">Сохранённое место</string>
+    <string name="cabin_spot_getting_gps">Получение свежей позиции GPS…</string>
+    <string name="cabin_spot_saved">Место сохранено приватно. Roam получит его при подключении.</string>
+    <string name="cabin_spot_no_gps">Нет свежей точной позиции GPS. Повторите на открытом воздухе.</string>
+    <string name="cabin_spot_save_failed">Не удалось сохранить. Подключите Roam или проверьте хранилище.</string>
+    <string name="cabin_roam_favourites">Избранное из Roam</string>
 </resources>

@@ -1008,4 +1008,11 @@
     <string name="cabin_renderer_save">Lưu</string>
     <string name="cabin_mode_drive">Lái xe</string>
     <string name="cabin_mode_sleep">Ngủ</string>
+    <string name="cabin_save_spot">Lưu địa điểm</string>
+    <string name="cabin_spot_default_name">Địa điểm đã lưu</string>
+    <string name="cabin_spot_getting_gps">Đang lấy vị trí GPS mới…</string>
+    <string name="cabin_spot_saved">Đã lưu địa điểm riêng tư. Roam sẽ nhận khi kết nối.</string>
+    <string name="cabin_spot_no_gps">Không có vị trí GPS mới và chính xác. Hãy thử lại ngoài trời.</string>
+    <string name="cabin_spot_save_failed">Không thể lưu. Hãy kết nối Roam hoặc kiểm tra bộ nhớ.</string>
+    <string name="cabin_roam_favourites">Địa điểm yêu thích từ Roam</string>
 </resources>

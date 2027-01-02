@@ -46,6 +46,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.camp.CabinSpotStore
+import io.github.seijikohara.femto.data.camp.CabinSpotsAck
 import io.github.seijikohara.femto.data.camp.CampBackup
 import io.github.seijikohara.femto.data.camp.CampMapPlace
 import io.github.seijikohara.femto.data.camp.CampRemoteBridge
@@ -59,6 +61,7 @@ import io.github.seijikohara.femto.data.camp.RemoteGoodmiles
 import io.github.seijikohara.femto.data.camp.RemoteLevel
 import io.github.seijikohara.femto.data.camp.RemoteParked
 import io.github.seijikohara.femto.data.camp.RemoteTonight
+import io.github.seijikohara.femto.data.camp.RoamFavouritesRequest
 import io.github.seijikohara.femto.data.camp.encodeCampBackup
 import io.github.seijikohara.femto.data.camp.encodeQrMatrix
 import io.github.seijikohara.femto.data.camp.localWifiAddressOrNull
@@ -229,6 +232,19 @@ internal fun CampRemoteDialog(
 
                 override fun applyGoodmilesEntries(entriesJson: String): String? =
                     applyGoodmilesCompanionEntries(context.contentResolver, entriesJson)
+
+                override fun cabinSpots() =
+                    CabinSpotStore
+                        .get(context)
+                        .state.value.spots
+
+                override fun acknowledgeCabinSpots(request: CabinSpotsAck) {
+                    CabinSpotStore.get(context).acknowledge(request)
+                }
+
+                override fun replaceRoamFavourites(request: RoamFavouritesRequest) {
+                    CabinSpotStore.get(context).replaceFavourites(request)
+                }
 
                 override fun tripPlan(): TripPlan = TripPlanStore.snapshot()
 

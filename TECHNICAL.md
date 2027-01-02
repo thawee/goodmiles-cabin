@@ -109,3 +109,13 @@ pnpm --dir docs run build   # static build + dist link checker
 ### CI releases
 
 Pushing a version tag (e.g. `v2.0.0`) triggers [`.github/workflows/tag-release.yml`](.github/workflows/tag-release.yml), which runs `spotlessCheck lint test`, signs the stable APK with repository signing secrets (`RELEASE_KEYSTORE_BASE64`, `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`), generates `goodmiles-cabin-update.json`, and publishes `goodmiles-cabin.apk` + the update manifest to GitHub Releases. See [`.github/RELEASING.md`](.github/RELEASING.md) and [`AGENTS.md`](AGENTS.md) for full contributor conventions.
+
+## Private spot exchange
+
+The existing paired Phone Remote token prefix also protects these additive endpoints. Requests retain the server limit of 2 MiB. Spot captures and cached favourites stay in Cabin’s private, no-backup storage; no cloud publication occurs.
+
+- `GET /<token>/api/spots`: `{ "version": 1, "spots": [{ "id": "UUID", "name": "Saved spot", "latitude": 18.8, "longitude": 99.0, "capturedAtMs": 1700000000000, "accuracyM": 12.0 }] }`. A read leaves the durable queue intact. Cabin holds up to 256 captures and refuses new captures when full.
+- `POST /<token>/api/spots/ack`: `{ "ids": ["UUID"] }`, maximum 256 canonical UUIDs. Roam acknowledges only after durable import; repeated acknowledgements are harmless. Unacknowledged captures remain queued.
+- `POST /<token>/api/favourites`: `{ "version": 1, "places": [{ "id": "roam-place-id", "name": "River", "latitude": 18.8, "longitude": 99.0 }] }`. Replaces the cached list atomically, with a maximum of 500 places, unique nonblank IDs up to 100 characters and names up to 160 characters. An empty array clears previously shared favourites. Both POST endpoints return `{ "ok": true, "message": "…" }` after successful persistence.
+
+The one-tap dock action requests GPS directly, accepts a fix no older than 10 seconds with finite accuracy of at most 100 metres, and waits at most 25 seconds. Network-only, stale and future-clock fixes are rejected. A failed write is reported to the passenger and never reported as a successful capture. The acknowledgement changes only the transfer queue; Roam owns the imported places.

@@ -1014,4 +1014,11 @@
     <string name="cabin_renderer_save">Kaydet</string>
     <string name="cabin_mode_drive">Sürüş</string>
     <string name="cabin_mode_sleep">Uyku</string>
+    <string name="cabin_save_spot">Yeri kaydet</string>
+    <string name="cabin_spot_default_name">Kaydedilen yer</string>
+    <string name="cabin_spot_getting_gps">Güncel GPS konumu alınıyor…</string>
+    <string name="cabin_spot_saved">Yer özel olarak kaydedildi. Roam bağlandığında alacak.</string>
+    <string name="cabin_spot_no_gps">Güncel, doğru GPS konumu yok. Açık havada tekrar deneyin.</string>
+    <string name="cabin_spot_save_failed">Yer kaydedilemedi. Roam uygulamasını bağlayın veya depolamayı kontrol edin.</string>
+    <string name="cabin_roam_favourites">Roam favorileri</string>
 </resources>

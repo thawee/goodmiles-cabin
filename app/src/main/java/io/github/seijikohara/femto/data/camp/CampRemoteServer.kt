@@ -138,6 +138,12 @@ internal data class RemoteActionReply(
 internal interface CampRemoteBridge {
     fun status(): CampRemoteStatus
 
+    fun cabinSpots(): List<CabinSpot> = emptyList()
+
+    fun acknowledgeCabinSpots(request: CabinSpotsAck) = Unit
+
+    fun replaceRoamFavourites(request: RoamFavouritesRequest) = Unit
+
     fun backupBytes(): ByteArray
 
     fun goodmilesBackupBytes(): ByteArray? = null
@@ -389,6 +395,25 @@ internal class CampRemoteServer(
                     val cleanUrl = requireNotNull(campLinkUrlOrNull(req.url)) { "URL must start with https://" }
                     bridge.addLink(req.name.trim(), cleanUrl)
                     RemoteActionReply(ok = true, message = "Link added")
+                }
+            }
+
+            method == "GET" && route == "/api/spots" -> {
+                val body = tripWireJson.encodeToString(CabinSpotsReply(spots = bridge.cabinSpots()))
+                client.send("200 OK", APP_JSON, body.toByteArray(Charsets.UTF_8))
+            }
+
+            method == "POST" && route == "/api/spots/ack" -> {
+                handleJsonPost(client, input, contentLength) { body ->
+                    bridge.acknowledgeCabinSpots(LenientJson.decodeFromString<CabinSpotsAck>(body))
+                    RemoteActionReply(ok = true, message = "Spots received by Roam")
+                }
+            }
+
+            method == "POST" && route == "/api/favourites" -> {
+                handleJsonPost(client, input, contentLength) { body ->
+                    bridge.replaceRoamFavourites(LenientJson.decodeFromString<RoamFavouritesRequest>(body))
+                    RemoteActionReply(ok = true, message = "Favourites updated")
                 }
             }
 

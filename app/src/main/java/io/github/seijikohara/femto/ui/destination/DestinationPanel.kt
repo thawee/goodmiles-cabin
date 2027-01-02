@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.camp.RoamFavourite
 import io.github.seijikohara.femto.data.location.VehicleMotion
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlace
@@ -87,6 +88,7 @@ internal fun DestinationPanel(
     modifier: Modifier = Modifier,
     hazeState: HazeState = rememberHazeState(),
     glassConfig: GlassConfig = GlassConfig(),
+    roamFavourites: List<RoamFavourite> = emptyList(),
 ) = MaximizePanel(
     title = stringResource(R.string.destination_title),
     onClose = onClose,
@@ -176,6 +178,7 @@ internal fun DestinationPanel(
     val places: @Composable (Modifier) -> Unit = { placesModifier ->
         SavedPlaces(
             places = uiState.places,
+            roamFavourites = roamFavourites,
             renaming = uiState.renaming,
             deleting = uiState.deleting,
             typingAllowed = uiState.typingAllowed,

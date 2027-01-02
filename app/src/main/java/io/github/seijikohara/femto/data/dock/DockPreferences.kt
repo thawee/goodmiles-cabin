@@ -24,7 +24,7 @@ import kotlin.enums.enumEntries
  * [DashboardDock][io.github.seijikohara.femto.ui.home.components.DashboardDock]
  * maps each id to its icon / label / action.
  */
-internal enum class DockNavId { PHONE, APPS, MUSIC, VOLUME, NAVIGATION, CAMP, BROWSER, ASSISTANT, SETTINGS }
+internal enum class DockNavId { PHONE, APPS, MUSIC, VOLUME, NAVIGATION, CAMP, SAVE_SPOT, BROWSER, ASSISTANT, SETTINGS }
 
 /**
  * Stable identity for each dock status-cluster indicator, independent of its

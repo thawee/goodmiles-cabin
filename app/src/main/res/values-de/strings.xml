@@ -1014,4 +1014,11 @@
     <string name="cabin_renderer_save">Speichern</string>
     <string name="cabin_mode_drive">Fahren</string>
     <string name="cabin_mode_sleep">Schlafen</string>
+    <string name="cabin_save_spot">Ort speichern</string>
+    <string name="cabin_spot_default_name">Gespeicherter Ort</string>
+    <string name="cabin_spot_getting_gps">Aktuelle GPS-Position wird ermittelt…</string>
+    <string name="cabin_spot_saved">Ort privat gespeichert. Roam übernimmt ihn bei Verbindung.</string>
+    <string name="cabin_spot_no_gps">Keine aktuelle, genaue GPS-Position. Im Freien erneut versuchen.</string>
+    <string name="cabin_spot_save_failed">Ort konnte nicht gespeichert werden. Roam verbinden oder Speicher prüfen.</string>
+    <string name="cabin_roam_favourites">Favoriten aus Roam</string>
 </resources>
